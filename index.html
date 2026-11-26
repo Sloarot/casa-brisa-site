@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Casa Brisa · Cartagena de Indias</title>
+<meta name="description" content="Hotel boutique de 12 habitaciones en una casa colonial frente a la Plaza de la Aduana, Cartagena. Hotel ficticio de demostración.">
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#F7F2EA;
+    --sand:#EADFCC;
+    --shell:#FBF8F3;
+    --sea:#1E4A47;
+    --sea-deep:#143533;
+    --lagoon:#6FA7A0;
+    --coral:#C4704F;
+    --coral-soft:#E3B49C;
+    --gold:#B08D5B;
+    --gold-deep:#8C6D43;
+    --ink:#2A2622;
+    --muted:#6E655B;
+    --line:rgba(42,38,34,.14);
+    --wa:#25D366;
+    --serif:"Cormorant Garamond", Georgia, serif;
+    --sans:"Jost", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--ivory);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:min(1180px,90vw);margin-inline:auto}
+  .eyebrow{font-family:var(--sans);font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:var(--coral);font-weight:500}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.005em}
+  h2{font-size:clamp(2.3rem,4.6vw,3.6rem)}
+  h2 em,h1 em{font-style:italic;color:var(--coral)}
+  .lead{font-size:1.12rem;color:var(--muted);max-width:56ch}
+  section{padding:clamp(80px,11vw,140px) 0}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:.6em;font-family:var(--sans);font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;text-decoration:none;padding:1.05em 1.9em;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:all .35s ease}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-wa{background:var(--sea);color:var(--shell)}
+  .btn-wa:hover{background:var(--sea-deep);transform:translateY(-2px);box-shadow:0 12px 30px -12px rgba(20,53,51,.6)}
+  .btn-ghost{border-color:currentColor;color:inherit;background:transparent}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+
+  /* demo ribbon */
+  .ribbon{background:var(--sea-deep);color:var(--sand);font-size:.8rem;letter-spacing:.06em;text-align:center;padding:.6em 1em}
+  .ribbon strong{color:#fff;font-weight:500}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:40;background:rgba(247,242,234,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav .wrap{width:min(1340px,94vw);display:flex;align-items:center;justify-content:space-between;height:86px;gap:24px}
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none;white-space:nowrap;color:var(--ink)}
+  .brand-mark{width:33px;height:55px;color:var(--gold);flex:none}
+  .brand-text{display:flex;flex-direction:column;align-items:center;line-height:1}
+  .brand-text b{font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:.18em;text-transform:uppercase;padding-left:.18em}
+  .brand-text small{font-family:var(--sans);font-size:.58rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-deep);margin-top:7px;padding-left:.42em;font-weight:500}
+  .nav-links{display:flex;gap:32px;list-style:none;font-size:.92rem;letter-spacing:.12em;white-space:nowrap;font-weight:400;text-transform:uppercase}
+  .nav-links a{text-decoration:none;color:var(--muted);transition:color .3s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-right{display:flex;align-items:center;gap:16px}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:.72rem;letter-spacing:.12em}
+  .lang button{background:none;border:0;padding:.5em .9em;cursor:pointer;font:inherit;color:var(--muted)}
+  .lang button.on{background:var(--ink);color:var(--shell)}
+  nav .btn{padding:.8em 1.3em;font-size:.72rem}
+  @media (max-width:1320px){.nav-links{gap:22px;font-size:.84rem;letter-spacing:.1em}}
+  @media (max-width:1100px){.nav-links{display:none}}
+  @media (max-width:560px){nav .btn span{display:none} nav .btn{padding:.8em}.brand-text b{font-size:1.2rem}.brand-mark{width:27px;height:45px}}
+
+  /* hero */
+  .hero{position:relative;min-height:clamp(620px,calc(100vh - 110px),940px);display:grid;align-items:end;color:var(--shell);overflow:hidden;padding:0}
+  .hero-bg{position:absolute;inset:0;
+    background-image:url("img/hero.jpg"),
+      radial-gradient(ellipse 60% 40% at 78% 18%, rgba(255,226,190,.55), transparent 60%),
+      linear-gradient(180deg,#7DB3AE 0%,#A9CBC2 34%,#E8CDB0 62%,#C98A68 100%);
+    background-size:cover;background-position:68% 28%}
+  .hero-arches{position:absolute;inset:auto 0 0 0;height:62%;opacity:.95;pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:0;background:
+    linear-gradient(90deg,rgba(20,40,38,.66) 0%,rgba(20,40,38,.42) 34%,rgba(20,40,38,0) 60%),
+    linear-gradient(180deg,rgba(20,40,38,0) 55%,rgba(20,40,38,.35) 100%)}
+  @media (max-width:800px){
+    .hero{display:block;min-height:0;background:var(--sea-deep)}
+    .hero::after{display:none}
+    .hero-bg{position:relative;inset:auto;height:min(78vw,460px);transform:none;animation:none;
+      background-image:linear-gradient(180deg,rgba(20,53,51,0) 55%,var(--sea-deep) 100%),url("img/hero.jpg");background-position:72% 22%}
+    .hero-content{padding:8px 0 56px}
+  }
+  .hero-content{position:relative;z-index:2;padding:56px 0 clamp(56px,7vw,90px)}
+  .hero .eyebrow{color:var(--sand)}
+  .hero h1{font-size:clamp(2.8rem,6vw,5.2rem);max-width:13ch;margin:.25em 0 .3em}
+  .hero h1 em{color:var(--coral-soft)}
+  .hero p{max-width:46ch;font-size:1.15rem;color:rgba(251,248,243,.94);text-shadow:0 1px 18px rgba(0,0,0,.25);margin-bottom:2.2em}
+  .hero .btn-wa{background:var(--shell);color:var(--sea-deep)}
+  .hero .btn-wa:hover{background:#fff}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+  .hero-meta{position:absolute;right:5vw;bottom:clamp(60px,9vw,110px);z-index:2;text-align:right;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(251,248,243,.8);line-height:2.1}
+  @media (max-width:800px){.hero-meta{display:none}}
+  .hero-emblem{position:absolute;z-index:2;right:max(5vw,calc((100vw - 1180px)/2));top:46%;transform:translateY(-50%);width:clamp(190px,17vw,250px);color:var(--shell);text-align:center;filter:drop-shadow(0 6px 24px rgba(20,53,51,.25))}
+  .hero-emblem .stars{display:flex;justify-content:center;gap:12px;margin-bottom:12px}
+  .hero-emblem .stars svg{width:11px;height:11px}
+  .hero-emblem .stars svg:nth-child(2){width:14px;height:14px;margin-top:-5px}
+  .hero-emblem .mark{width:62%;aspect-ratio:120/200;display:block;margin:0 auto}
+  .hero-emblem .name{font-family:var(--serif);font-weight:600;font-size:clamp(1.7rem,2.3vw,2.3rem);letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;margin-top:18px;line-height:1;white-space:nowrap}
+  .hero-emblem .sub{display:flex;align-items:center;justify-content:center;gap:10px;font-size:.66rem;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;margin-top:10px;font-weight:500}
+  .hero-emblem .sub svg{width:7px;height:7px}
+  @media (max-width:900px){.hero-emblem{display:none}}
+
+
+  /* bot intro */
+  .bot{background:var(--shell)}
+  .bot-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,7vw,110px);align-items:center}
+  @media (max-width:900px){.bot-grid{grid-template-columns:1fr}}
+  .bot h2{margin:.4em 0 .5em}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:2em 0 2.4em}
+  .chip{font-family:var(--sans);font-size:.92rem;padding:.65em 1.15em;border-radius:999px;border:1px solid var(--line);background:var(--ivory);text-decoration:none;color:var(--ink);transition:all .3s}
+  .chip:hover{border-color:var(--sea);background:var(--sea);color:var(--shell)}
+  .bot-points{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin-top:2.6em;padding-top:2.2em;border-top:1px solid var(--line)}
+  .bot-points li{font-size:.95rem;color:var(--muted);display:flex;gap:.7em}
+  .bot-points li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--coral);margin-top:.62em}
+  @media (max-width:520px){.bot-points{grid-template-columns:1fr}}
+
+  /* phone */
+  .phone{width:min(360px,100%);margin-inline:auto;aspect-ratio:9/18.5;border-radius:46px;background:#111;padding:11px;box-shadow:0 50px 90px -40px rgba(20,53,51,.55),0 0 0 1px rgba(0,0,0,.2);position:relative}
+  .screen{width:100%;height:100%;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;background:#EFE7DD}
+  .wa-head{background:#0B5C53;color:#fff;display:flex;align-items:center;gap:10px;padding:34px 14px 12px}
+  .wa-av{width:36px;height:36px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-family:var(--serif);color:var(--sea);font-size:1.15rem;flex:none}
+  .wa-name{font-size:.92rem;font-weight:500;line-height:1.2}
+  .wa-status{font-size:.72rem;opacity:.8}
+  .wa-body{flex:1;min-height:0;padding:14px 10px;display:flex;flex-direction:column;gap:7px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+    background-color:#EFE7DD;background-image:radial-gradient(rgba(30,74,71,.06) 1px,transparent 1px);background-size:14px 14px}
+  .msg{max-width:84%;font-size:.8rem;line-height:1.42;padding:7px 10px 16px;border-radius:9px;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08);animation:pop .4s ease both;white-space:pre-line}
+  .msg .t{position:absolute;right:8px;bottom:3px;font-size:.6rem;color:rgba(0,0,0,.42)}
+  .msg.in{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+  .msg.out{background:#D9FDD3;align-self:flex-end;border-top-right-radius:2px}
+  .typing{align-self:flex-start;background:#fff;border-radius:9px;padding:10px 12px;display:flex;gap:4px;animation:pop .3s ease both}
+  .typing i{width:6px;height:6px;border-radius:50%;background:#9aa;animation:blink 1.2s infinite}
+  .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,60%,100%{opacity:.3}30%{opacity:1}}
+  @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+  .wa-input{display:flex;align-items:center;gap:8px;padding:8px 10px 14px;background:#EFE7DD}
+  .wa-body>:first-child{margin-top:auto}
+  .wa-input input{flex:1;min-width:0;border:0;outline:0;background:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:.8rem;color:var(--ink)}
+  .wa-input input::placeholder{color:#999}
+  .wa-input button{width:36px;height:36px;border:0;padding:0;border-radius:50%;background:#0B5C53;display:grid;place-items:center;cursor:pointer;flex:none;transition:opacity .2s}
+  .wa-input button:disabled{opacity:.45;cursor:default}
+  .wa-input button svg{width:16px;height:16px;fill:#fff}
+  .msg.err{background:#FDECEA}
+  .demo-note{font-size:.62rem;text-align:center;color:rgba(0,0,0,.45);background:rgba(255,255,255,.6);border-radius:6px;padding:4px 8px;align-self:center}
+  .chip{cursor:pointer}
+
+  /* la casa */
+  .casa-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,100px);align-items:center}
+  @media (max-width:900px){.casa-grid{grid-template-columns:1fr}}
+  .arch{aspect-ratio:4/5;border-radius:999px 999px 6px 6px;overflow:hidden;position:relative;background-size:cover;background-position:center}
+  .arch-casa{background-image:url("img/patio.jpg"),linear-gradient(160deg,#E6C9A8,#C98A68 55%,#8C5A43);background-position:50% 30%}
+  .arch-inset{position:absolute;right:-56px;top:46%;width:42%;aspect-ratio:3/4;background:url("img/patio-fuente.jpg") 50% 45%/cover,#C98A68;border:8px solid var(--ivory);box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
+  @media (max-width:640px){.arch-inset{right:-8px;width:38%}}
+  .arch-wrap{position:relative;max-width:470px}
+  .arch-tag{position:absolute;left:-26px;bottom:42px;background:var(--shell);padding:1.2em 1.5em;box-shadow:0 30px 60px -30px rgba(0,0,0,.35);max-width:220px}
+  .arch-tag strong{font-family:var(--serif);font-size:2.6rem;font-weight:400;display:block;line-height:1;color:var(--sea)}
+  .arch-tag span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  @media (max-width:520px){.arch-tag{left:12px}}
+  .casa h2{margin:.4em 0 .6em}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:3em}
+  .feature{border-top:1px solid var(--line);padding-top:1.2em}
+  .feature h3{font-size:1.45rem;margin-bottom:.3em}
+  .feature p{font-size:.92rem;color:var(--muted)}
+  @media (max-width:640px){.features{grid-template-columns:1fr}}
+
+  /* rooms */
+  .rooms{background:var(--sand)}
+  .rooms-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:3.5em}
+  .rooms-head h2{margin-top:.4em}
+  .rooms-head p{max-width:40ch;color:var(--muted)}
+  .room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  @media (max-width:980px){.room-grid{grid-template-columns:1fr;max-width:560px}}
+  .room{background:var(--shell);display:flex;flex-direction:column;transition:transform .5s ease,box-shadow .5s ease}
+  .room:hover{transform:translateY(-6px);box-shadow:0 40px 70px -40px rgba(20,53,51,.45)}
+  .room-img{aspect-ratio:4/3;background-size:cover;background-position:center;position:relative}
+  .room-img .badge{position:absolute;top:16px;left:16px;background:rgba(251,248,243,.92);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;padding:.5em .9em}
+  .r1{background-image:url("img/room.jpg"),linear-gradient(150deg,#D9C3A5,#B98E6C);background-position:20% 72%!important}
+  .r2{background-image:url("img/room.jpg"),linear-gradient(150deg,#A9CBC2,#5F918A);background-position:75% 42%!important}
+  .r3{background-image:url("img/room.jpg"),linear-gradient(150deg,#E3B49C,#C4704F 60%,#8C4A33);background-position:50% 60%!important}
+  .room-body{padding:28px 28px 30px;display:flex;flex-direction:column;flex:1}
+  .room h3{font-size:2rem}
+  .room-specs{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:.5em 0 1em}
+  .room-body > p{font-size:.95rem;color:var(--muted);flex:1}
+  .rates{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:1.6em;padding-top:1.2em}
+  .rates div + div{border-left:1px solid var(--line);padding-left:1.2em}
+  .rates small{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .rates strong{font-family:var(--serif);font-size:1.6rem;font-weight:500;color:var(--sea)}
+  .room .ask{margin-top:1.4em;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--coral);font-weight:500;display:inline-flex;gap:.5em;align-items:center}
+  .room .ask:hover{gap:.9em}
+  .room .ask{transition:gap .3s}
+  .rooms-note{margin-top:2.4em;font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 32px}
+
+  /* experiences */
+  .exp-head{text-align:center;max-width:720px;margin:0 auto 3.6em}
+  .exp-head h2{margin:.4em 0 .4em}
+  .exp-head p{color:var(--muted);margin-inline:auto}
+  .exp-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+  @media (max-width:900px){.exp-grid{grid-template-columns:1fr}}
+  .exp-feature{position:relative;min-height:520px;color:var(--shell);display:flex;align-items:end;padding:40px;background-size:cover;background-position:center;
+    background-image:linear-gradient(180deg,transparent 35%,rgba(20,53,51,.8)),url("img/islas.jpg"),linear-gradient(170deg,#9FD0CB 0%,#4E9C96 45%,#1E4A47 100%);background-position:center,50% 62%,center}
+  .exp-feature h3{font-size:clamp(2rem,3.6vw,2.8rem);margin:.3em 0 .3em}
+  .exp-feature p{max-width:42ch;color:rgba(251,248,243,.86);font-size:.98rem}
+  .exp-feature .eyebrow{color:var(--coral-soft)}
+  .exp-feature .price{margin-top:1.2em;font-family:var(--serif);font-size:1.4rem}
+  .exp-list{list-style:none;display:flex;flex-direction:column}
+  .exp-list li{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .exp-list li:first-child{border-top:1px solid var(--line)}
+  .exp-list h4{font-family:var(--serif);font-size:1.45rem;font-weight:400}
+  .exp-list p{grid-column:1;font-size:.88rem;color:var(--muted)}
+  .exp-list span{grid-row:1/3;grid-column:2;align-self:center;font-family:var(--serif);font-size:1.2rem;color:var(--sea);text-align:right;white-space:nowrap}
+  .exp-list span small{display:block;font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .exp-foot{margin-top:1.6em;font-size:.86rem;color:var(--muted)}
+
+  /* location */
+  .loc{background:var(--sea);color:var(--shell)}
+  .loc .eyebrow{color:var(--coral-soft)}
+  .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,100px);align-items:start}
+  @media (max-width:900px){.loc-grid{grid-template-columns:1fr}}
+  .loc h2{margin:.4em 0 .5em}
+  .loc h2 em{color:var(--coral-soft)}
+  .loc .lead{color:rgba(251,248,243,.75)}
+  .loc address{font-style:normal;margin:2em 0;font-size:.98rem;color:rgba(251,248,243,.85)}
+  .loc .btn-ghost{color:var(--shell)}
+  .dist{list-style:none}
+  .dist li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:17px 0;border-bottom:1px solid rgba(251,248,243,.16)}
+  .dist li:first-child{border-top:1px solid rgba(251,248,243,.16)}
+  .dist b{font-family:var(--serif);font-size:1.35rem;font-weight:400}
+  .dist span{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(251,248,243,.7);text-align:right;white-space:nowrap}
+  .loc-note{margin-top:1.6em;font-size:.86rem;color:rgba(251,248,243,.65)}
+
+  /* practical */
+  .info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:3em}
+  @media (max-width:900px){.info-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.info-grid{grid-template-columns:1fr}}
+  .info{background:var(--ivory);padding:30px 26px}
+  .info small{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--coral);font-weight:500}
+  .info strong{display:block;font-family:var(--serif);font-size:1.9rem;font-weight:400;margin:.25em 0 .2em}
+  .info p{font-size:.88rem;color:var(--muted)}
+  .policies{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:4em}
+  @media (max-width:900px){.policies{grid-template-columns:1fr}}
+  .policies h3{font-size:1.5rem;margin-bottom:.5em}
+  .policies p{font-size:.93rem;color:var(--muted)}
+
+  /* final CTA */
+  .final{position:relative;text-align:center;color:var(--shell);overflow:hidden;
+    background-image:radial-gradient(ellipse 55% 60% at 50% 50%,rgba(18,22,20,.62),rgba(18,22,20,.28)),url("img/terraza.jpg"),linear-gradient(180deg,#C98A68,#8C5A43 60%,#3A3330)}
+  .final{background-size:cover;background-position:center 40%}
+  .final h2,.final p{text-shadow:0 2px 24px rgba(0,0,0,.35)}
+  .final h2{font-size:clamp(2.6rem,6vw,4.8rem);max-width:16ch;margin:.35em auto .4em}
+  .final h2 em{color:var(--coral-soft)}
+  .final p{max-width:52ch;margin:0 auto 2.4em;color:rgba(251,248,243,.85)}
+  .final .eyebrow{color:var(--sand)}
+  .final .btn-wa{background:var(--shell);color:var(--sea-deep)}
+
+  footer{background:var(--sea-deep);color:rgba(251,248,243,.7);padding:60px 0 40px;font-size:.88rem}
+  .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px}
+  footer .brand{color:var(--shell)}
+  footer .brand-mark{color:var(--coral-soft)}
+  footer .brand-text small{color:var(--coral-soft)}
+  .foot-cols{display:flex;gap:60px;flex-wrap:wrap}
+  .foot-cols h5{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--coral-soft);font-weight:500;margin-bottom:.9em}
+  .foot-disclaimer{margin-top:44px;padding-top:24px;border-top:1px solid rgba(251,248,243,.14);font-size:.78rem;color:rgba(251,248,243,.5);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  /* floating WhatsApp */
+  .fab{position:fixed;right:22px;bottom:22px;z-index:50;display:flex;align-items:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;border-radius:999px;padding:14px;box-shadow:0 14px 34px -10px rgba(0,0,0,.4);transition:transform .3s}
+  .fab:hover{transform:scale(1.05)}
+  .fab svg{width:28px;height:28px;fill:#fff}
+  .fab span{font-size:.85rem;font-weight:500;max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .5s ease,padding .5s}
+  .fab:hover span{max-width:200px;padding-right:6px}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 120 200">
+    <clipPath id="lgClip"><rect x="9" y="9" width="102" height="182" rx="51"/></clipPath>
+    <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="114" height="194" rx="57"/>
+      <rect x="9" y="9" width="102" height="182" rx="51"/>
+      <g clip-path="url(#lgClip)">
+        <circle cx="36" cy="52" r="6"/><circle cx="36" cy="52" r="11"/><circle cx="36" cy="52" r="16"/>
+        <path d="M64 150V74M60 70H112M60 74H112M60 66H112"/>
+        <path d="M74 106V88a6 6 0 0 1 12 0v18M94 106V88a6 6 0 0 1 12 0v18"/>
+        <path d="M60 106H112M60 118H112M60 122H112"/>
+        <path d="M66 106v12M72 106v12M78 106v12M84 106v12M90 106v12M96 106v12M102 106v12M108 106v12"/>
+        <path d="M68 122l4 5M84 122l4 5M100 122l4 5"/>
+        <path d="M80 150v-14a8 8 0 0 1 16 0v14"/>
+        <path d="M28 150Q33 122 44 97"/>
+        <path d="M44 97Q31 86 19 93M44 97Q36 81 26 76M44 97Q52 84 59 84M44 97Q56 95 59 106M44 97Q30 98 24 110"/>
+        <path d="M0 150H120"/>
+        <path d="M0 160q6-5 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0"/>
+        <path d="M-6 169q6-5 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0"/>
+        <path d="M0 178q6-5 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0"/>
+        <path d="M-6 187q6-5 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0"/>
+      </g>
+    </g>
+  </symbol>
+  <symbol id="star" viewBox="-5 -5 10 10"><path fill="currentColor" d="M0-5L1.2-1.2L5 0L1.2 1.2L0 5L-1.2 1.2L-5 0L-1.2-1.2Z"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.21 4.24-9.45 9.46-9.45 2.52 0 4.9.99 6.68 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.22-4.24 9.45-9.46 9.45m8.05-17.5A11.32 11.32 0 0 0 12.05.67C5.78.67.68 5.77.67 12.04c0 2 .52 3.96 1.52 5.69L.57 23.33l5.73-1.5a11.33 11.33 0 0 0 5.74 1.46h.01c6.27 0 11.37-5.1 11.38-11.37 0-3.04-1.18-5.9-3.33-8.05"/></symbol>
+</svg>
+
+<div class="ribbon" data-i18n="ribbon"><strong>Hotel de demostración.</strong> Casa Brisa no existe: es el escenario para probar nuestro asistente de WhatsApp. Escríbele y míralo responder.</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Hotel Casa Brisa"><svg class="brand-mark"><use href="#logo"/></svg><span class="brand-text"><b>Casa Brisa</b><small>Hotel · Cartagena</small></span></a>
+    <ul class="nav-links">
+      <li><a href="#casa" data-i18n="nav.casa">La casa</a></li>
+      <li><a href="#habitaciones" data-i18n="nav.rooms">Habitaciones</a></li>
+      <li><a href="#experiencias" data-i18n="nav.exp">Experiencias</a></li>
+      <li><a href="#ubicacion" data-i18n="nav.loc">Ubicación</a></li>
+      <li><a href="#info" data-i18n="nav.info">Información</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" class="on">ES</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a class="btn btn-wa" data-wa href="#"><svg><use href="#wa"/></svg><span data-i18n="nav.cta">Escríbenos</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-content">
+    <p class="eyebrow" data-i18n="hero.eyebrow">Hotel boutique · Centro Histórico</p>
+    <h1 data-i18n="hero.title">Una casa colonial frente a <em>la Plaza de la Aduana</em></h1>
+    <p data-i18n="hero.text">Doce habitaciones, un patio con sombra y una piscina en la azotea, a dos minutos de la Torre del Reloj. Reserva, pregunta o pide un traslado: te respondemos por WhatsApp, a cualquier hora.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-wa" data-wa href="#"><svg><use href="#wa"/></svg><span data-i18n="hero.cta">Reserva por WhatsApp</span></a>
+      <a class="btn btn-ghost" href="#habitaciones" data-i18n="hero.cta2">Ver habitaciones</a>
+    </div>
+  </div>
+</header>
+
+<!-- WhatsApp bot showcase -->
+<section class="bot" id="whatsapp">
+  <div class="wrap bot-grid">
+    <div class="reveal">
+      <p class="eyebrow" data-i18n="bot.eyebrow">Tu recepción en WhatsApp</p>
+      <h2 data-i18n="bot.title">Pregunta lo que quieras. <em>Te respondemos al instante.</em></h2>
+      <p class="lead" data-i18n="bot.text">Nuestro asistente conoce cada habitación, tarifa y horario de la casa. Te cotiza, te explica las políticas y te deja la reserva lista con un link de pago. Si necesitas a una persona, te pasa con recepción.</p>
+      <div class="chips" id="chips"></div>
+      <a class="btn btn-wa" data-wa href="#"><svg><use href="#wa"/></svg><span data-i18n="bot.cta">Abrir el chat</span></a>
+      <ul class="bot-points">
+        <li data-i18n="bot.p1">Responde en español, inglés y otros idiomas</li>
+        <li data-i18n="bot.p2">Disponible las 24 horas, todos los días</li>
+        <li data-i18n="bot.p3">Cotiza y prepara la reserva paso a paso</li>
+        <li data-i18n="bot.p4">Te pasa con un asesor cuando lo necesitas</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="phone" aria-label="Chat de prueba con el asistente">
+        <div class="screen">
+          <div class="wa-head">
+            <div class="wa-av">B</div>
+            <div><div class="wa-name">Hotel Casa Brisa</div><div class="wa-status" id="waStatus">en línea</div></div>
+          </div>
+          <div class="wa-body" id="chat"></div>
+          <form class="wa-input" id="chatForm" autocomplete="off"><input id="chatInput" type="text" maxlength="500" placeholder="Escribe un mensaje" aria-label="Escribe un mensaje"><button type="submit" id="chatSend" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button></form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- La casa -->
+<section class="casa" id="casa">
+  <div class="wrap casa-grid">
+    <div class="arch-wrap reveal">
+      <div class="arch arch-casa" role="img" aria-label="Patio colonial de Casa Brisa"></div>
+      <div class="arch-inset" role="img" aria-label="Fuente del patio"></div>
+      <div class="arch-tag"><strong>12</strong><span data-i18n="casa.tag">habitaciones en una casa colonial restaurada</span></div>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow" data-i18n="casa.eyebrow">La casa</p>
+      <h2 data-i18n="casa.title">Muros de siglos, <em>ritmo lento</em></h2>
+      <p class="lead" data-i18n="casa.text">Casa Brisa ocupa una casa colonial restaurada dentro de la ciudad amurallada. Las mañanas empiezan con desayuno en el patio; las tardes terminan en la azotea, con la brisa del mar y algo frío del bar.</p>
+      <div class="features">
+        <div class="feature"><h3 data-i18n="casa.f1t">Piscina en la azotea</h3><p data-i18n="casa.f1">Pequeña y tranquila, abierta de 7:00 a.m. a 10:00 p.m.</p></div>
+        <div class="feature"><h3 data-i18n="casa.f2t">Patio colonial</h3><p data-i18n="casa.f2">Desayuno típico o continental, de 7:00 a 10:30 a.m.</p></div>
+        <div class="feature"><h3 data-i18n="casa.f3t">El bar</h3><p data-i18n="casa.f3">De 4:00 a 11:00 p.m., para el atardecer y la noche.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Rooms -->
+<section class="rooms" id="habitaciones">
+  <div class="wrap">
+    <div class="rooms-head reveal">
+      <div>
+        <p class="eyebrow" data-i18n="rooms.eyebrow">Habitaciones</p>
+        <h2 data-i18n="rooms.title">Tres maneras de <em>quedarse</em></h2>
+      </div>
+      <p data-i18n="rooms.text">Tarifas por noche y por habitación, con desayuno incluido, en pesos colombianos.</p>
+    </div>
+    <div class="room-grid">
+      <article class="room reveal">
+        <div class="room-img r1"><span class="badge" data-i18n="rooms.r1b">Vista al patio</span></div>
+        <div class="room-body">
+          <h3 data-i18n="rooms.r1t">Estándar</h3>
+          <p class="room-specs" data-i18n="rooms.r1s">18 m² · 2 personas · 1 cama doble</p>
+          <p data-i18n="rooms.r1d">Íntima y fresca, con aire acondicionado y baño privado. La única habitación en el primer piso, y la que recibe mascotas.</p>
+          <div class="rates"><div><small data-i18n="rooms.low">Temporada baja</small><strong>$420.000</strong></div><div><small data-i18n="rooms.high">Temporada alta</small><strong>$530.000</strong></div></div>
+          <a class="ask" data-wa data-msg-key="ask.r1" href="#"><span data-i18n="rooms.ask">Consultar por WhatsApp</span> →</a>
+        </div>
+      </article>
+      <article class="room reveal">
+        <div class="room-img r2"><span class="badge" data-i18n="rooms.r2b">Vista a la calle</span></div>
+        <div class="room-body">
+          <h3 data-i18n="rooms.r2t">Superior</h3>
+          <p class="room-specs" data-i18n="rooms.r2s">25 m² · 2–3 personas · queen o 2 sencillas</p>
+          <p data-i18n="rooms.r2d">Más amplia, con escritorio y ventanas a las calles empedradas del centro. Aire acondicionado y baño privado.</p>
+          <div class="rates"><div><small data-i18n="rooms.low">Temporada baja</small><strong>$580.000</strong></div><div><small data-i18n="rooms.high">Temporada alta</small><strong>$730.000</strong></div></div>
+          <a class="ask" data-wa data-msg-key="ask.r2" href="#"><span data-i18n="rooms.ask">Consultar por WhatsApp</span> →</a>
+        </div>
+      </article>
+      <article class="room reveal">
+        <div class="room-img r3"><span class="badge" data-i18n="rooms.r3b">Balcón a la plaza</span></div>
+        <div class="room-body">
+          <h3 data-i18n="rooms.r3t">Suite Balcón</h3>
+          <p class="room-specs" data-i18n="rooms.r3s">38 m² · 2–3 personas · king + sofá cama</p>
+          <p data-i18n="rooms.r3d">Un balcón colonial sobre la Plaza de la Aduana, bañera y minibar. Solo hay dos.</p>
+          <div class="rates"><div><small data-i18n="rooms.low">Temporada baja</small><strong>$850.000</strong></div><div><small data-i18n="rooms.high">Temporada alta</small><strong>$1.070.000</strong></div></div>
+          <a class="ask" data-wa data-msg-key="ask.r3" href="#"><span data-i18n="rooms.ask">Consultar por WhatsApp</span> →</a>
+        </div>
+      </article>
+    </div>
+    <div class="rooms-note reveal">
+      <span data-i18n="rooms.n1">Temporada alta: 15 dic – 15 ene, Semana Santa, 15 jun – 31 jul y puentes festivos.</span>
+      <span data-i18n="rooms.n2">Persona adicional: $120.000 por noche. Menores de 5 años gratis.</span>
+    </div>
+  </div>
+</section>
+
+<!-- Experiences -->
+<section id="experiencias">
+  <div class="wrap">
+    <div class="exp-head reveal">
+      <p class="eyebrow" data-i18n="exp.eyebrow">Experiencias</p>
+      <h2 data-i18n="exp.title">Cartagena, <em>a tu ritmo</em></h2>
+      <p class="lead" data-i18n="exp.text">Recepción organiza cada salida con aliados locales. Resérvalas con al menos 24 horas de anticipación, por WhatsApp o en el hotel.</p>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-feature reveal">
+        <div>
+          <p class="eyebrow" data-i18n="exp.fe">Día completo · 8:00 a.m. – 4:00 p.m.</p>
+          <h3 data-i18n="exp.ft">Islas del Rosario</h3>
+          <p data-i18n="exp.fd">Lancha desde el muelle de La Bodeguita, a cinco minutos a pie del hotel. Agua turquesa, playa y almuerzo típico.</p>
+          <p class="price" data-i18n="exp.fp">$280.000 por persona</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <ul class="exp-list">
+          <li><h4 data-i18n="exp.e1t">Tour por la ciudad amurallada</h4><p data-i18n="exp.e1">Caminata guiada de 3 horas, en español o inglés</p><span>$90.000<small data-i18n="exp.pp">por persona</small></span></li>
+          <li><h4 data-i18n="exp.e2t">Castillo de San Felipe</h4><p data-i18n="exp.e2">Entrada, guía y transporte</p><span>$150.000<small data-i18n="exp.pp">por persona</small></span></li>
+          <li><h4 data-i18n="exp.e3t">Chiva rumbera</h4><p data-i18n="exp.e3">Bus típico con música, de 8:00 p.m. a medianoche</p><span>$80.000<small data-i18n="exp.pp">por persona</small></span></li>
+          <li><h4 data-i18n="exp.e4t">Cena privada en la terraza</h4><p data-i18n="exp.e4">Menú de 3 tiempos para dos, con 48 horas de anticipación</p><span>$450.000<small data-i18n="exp.pc">para dos</small></span></li>
+          <li><h4 data-i18n="exp.e5t">Decoración romántica</h4><p data-i18n="exp.e5">Pétalos, globos y una botella de vino en la habitación</p><span>$180.000</span></li>
+          <li><h4 data-i18n="exp.e6t">Traslado privado al aeropuerto</h4><p data-i18n="exp.e6">Hasta 3 personas con equipaje, 15–20 minutos</p><span>$70.000<small data-i18n="exp.pt">por trayecto</small></span></li>
+        </ul>
+        <p class="exp-foot" data-i18n="exp.foot">La tasa portuaria de Islas del Rosario no está incluida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Location -->
+<section class="loc" id="ubicacion">
+  <div class="wrap loc-grid">
+    <div class="reveal">
+      <p class="eyebrow" data-i18n="loc.eyebrow">Ubicación</p>
+      <h2 data-i18n="loc.title">Todo el centro, <em>a pie</em></h2>
+      <p class="lead" data-i18n="loc.text">Estamos frente a la Plaza de la Aduana, en el corazón de la ciudad amurallada. Las calles del centro son estrechas: los carros te dejan en la plaza, a pocos pasos de la puerta.</p>
+      <address data-i18n="loc.addr">Plaza de la Aduana, Centro Histórico<br>Cartagena de Indias, Bolívar · Colombia</address>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/place/Plaza+de+la+Aduana/@10.4221647,-75.5503234,17z" target="_blank" rel="noopener" data-i18n="loc.map">Ver en el mapa</a>
+    </div>
+    <div class="reveal">
+      <ul class="dist">
+        <li><b>Torre del Reloj</b><span data-i18n="loc.d1">2 min a pie</span></li>
+        <li><b data-i18n="loc.d2t">Muelle de La Bodeguita</b><span data-i18n="loc.d2">5 min a pie</span></li>
+        <li><b>Plaza Santo Domingo</b><span data-i18n="loc.d3">7 min a pie</span></li>
+        <li><b>Getsemaní</b><span data-i18n="loc.d4">10 min a pie</span></li>
+        <li><b data-i18n="loc.d5t">Playa de Bocagrande</b><span data-i18n="loc.d5">10–15 min en taxi</span></li>
+        <li><b data-i18n="loc.d6t">Aeropuerto Rafael Núñez</b><span data-i18n="loc.d6">15–20 min en carro</span></li>
+      </ul>
+      <p class="loc-note" data-i18n="loc.note">Sin parqueadero propio; hay parqueaderos públicos a unos 5 minutos caminando.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Practical info -->
+<section id="info">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow" data-i18n="info.eyebrow">Información práctica</p>
+      <h2 data-i18n="info.title">Antes de <em>llegar</em></h2>
+    </div>
+    <div class="info-grid reveal">
+      <div class="info"><small>Check-in</small><strong data-i18n="info.ci">3:00 p.m.</strong><p data-i18n="info.cid">Temprano desde las 10:00 a.m., según disponibilidad.</p></div>
+      <div class="info"><small>Check-out</small><strong data-i18n="info.co">12:00 m.</strong><p data-i18n="info.cod">Tardío hasta las 6:00 p.m., según disponibilidad.</p></div>
+      <div class="info"><small data-i18n="info.bt">Desayuno</small><strong>7:00 – 10:30</strong><p data-i18n="info.bd">Incluido, en el patio. Opción vegetariana.</p></div>
+      <div class="info"><small data-i18n="info.rt">Recepción</small><strong data-i18n="info.r">24 horas</strong><p data-i18n="info.rd">Equipaje guardado gratis antes y después de tu estadía.</p></div>
+    </div>
+    <div class="policies reveal">
+      <div><h3 data-i18n="info.p1t">Reserva y pago</h3><p data-i18n="info.p1">Tu reserva queda confirmada con un anticipo del 50% por link de pago (tarjetas, PSE, Nequi). El saldo se paga al llegar, con tarjeta, efectivo en pesos o transferencia.</p></div>
+      <div><h3 data-i18n="info.p2t">Cancelación</h3><p data-i18n="info.p2">Gratuita hasta 7 días antes de la llegada en temporada baja y 15 días en temporada alta. Un cambio de fechas gratis, según disponibilidad.</p></div>
+      <div><h3 data-i18n="info.p3t">Mascotas y niños</h3><p data-i18n="info.p3">Perros y gatos de hasta 10 kg en habitaciones Estándar ($60.000 por noche). Niños bienvenidos; cuna gratis bajo solicitud.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final">
+  <div class="wrap reveal">
+    <p class="eyebrow" data-i18n="final.eyebrow">Hablemos</p>
+    <h2 data-i18n="final.title">Tu próxima estadía empieza con <em>un mensaje</em></h2>
+    <p data-i18n="final.text">Escríbenos por WhatsApp con tus fechas y el número de personas. En un par de minutos tienes tu cotización.</p>
+    <a class="btn btn-wa" data-wa href="#"><svg><use href="#wa"/></svg><span data-i18n="final.cta">Chatea con Casa Brisa</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="brand" aria-label="Hotel Casa Brisa"><svg class="brand-mark"><use href="#logo"/></svg><span class="brand-text"><b>Casa Brisa</b><small>Hotel · Cartagena</small></span></a>
+        <p style="margin-top:1em;max-width:32ch" data-i18n="foot.tag">Hotel boutique en una casa colonial del Centro Histórico.</p>
+      </div>
+      <div class="foot-cols">
+        <div><h5 data-i18n="foot.c1">Contacto</h5><p><a data-wa href="#" style="text-decoration:none">WhatsApp</a><br><span data-i18n="foot.lang">Español e inglés</span></p></div>
+        <div><h5 data-i18n="foot.c2">Dirección</h5><p>Plaza de la Aduana<br>Cartagena de Indias</p></div>
+        <div><h5 data-i18n="foot.c3">Horarios</h5><p data-i18n="foot.hours">Recepción 24 h<br>Bar 4:00 – 11:00 p.m.</p></div>
+      </div>
+    </div>
+    <div class="foot-disclaimer">
+      <span data-i18n="foot.disc">Hotel Casa Brisa es un hotel ficticio de demostración. Datos, precios y dirección son inventados.</span>
+      <span data-i18n="foot.by">Asistente de WhatsApp: demo de Sistematiq</span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" data-wa href="#" aria-label="WhatsApp"><svg><use href="#wa"/></svg><span data-i18n="fab">¿Hablamos?</span></a>
+
+<script>
+/* ================= CONFIG ================= */
+// WhatsApp number in international format, digits only (e.g. 573001234567).
+const WA_NUMBER = "15551234567";
+// n8n webhook that answers the web chat (production URL: /webhook/, not /webhook-test/).
+const CHAT_URL = "https://n8n.sistematiq.com.co/webhook/casa-brisa-chat";
+// true = every WhatsApp button opens the live chat on this page instead of wa.me
+// (set to false once the real WhatsApp number is live).
+const USE_WEB_CHAT = true;
+/* ========================================== */
+
+const T = {
+  es: {
+    default_msg: "Hola Casa Brisa 👋",
+    chips: ["¿Cuánto vale la noche para 2?", "¿Hay piscina?", "¿Cómo llego desde el aeropuerto?", "¿Puedo llevar a mi perro?", "¿A qué hora es el check-in?", "¿Están cerca de la playa?"],
+    "ask.r1": "Hola 👋 Quisiera información sobre la habitación Estándar.",
+    "ask.r2": "Hola 👋 Quisiera información sobre la habitación Superior.",
+    "ask.r3": "Hola 👋 Quisiera información sobre la Suite Balcón.",
+    status: ["en línea", "escribiendo…"],
+    chat: [
+      ["out", "hola! cuanto vale la noche para 2?"],
+      ["in",  "¡Hola! 👋 Depende de la habitación y la temporada. En temporada baja: Estándar $420.000, Superior $580.000 y Suite Balcón $850.000 por noche, con desayuno.\n¿Para qué fechas sería?"],
+      ["out", "del 10 al 13 de marzo, la suite"],
+      ["in",  "¡Buena elección! 🌴 La Suite Balcón tiene vista a la Plaza de la Aduana. Son 3 noches en temporada baja: $2.550.000 en total.\n¿Cuántas personas serían?"],
+      ["out", "2 adultos. hay piscina?"],
+      ["in",  "Sí 😊 Una piscina pequeña en la terraza, de 7:00 a.m. a 10:00 p.m.\n¿Me compartes tu nombre completo para seguir con la reserva?"]
+    ]
+  },
+  en: {
+    default_msg: "Hi Casa Brisa 👋",
+    chips: ["How much is a night for 2?", "Do you have a pool?", "How do I get there from the airport?", "Can I bring my dog?", "What time is check-in?", "Are you close to the beach?"],
+    "ask.r1": "Hi 👋 I'd like information about the Standard room.",
+    "ask.r2": "Hi 👋 I'd like information about the Superior room.",
+    "ask.r3": "Hi 👋 I'd like information about the Balcony Suite.",
+    status: ["online", "typing…"],
+    chat: [
+      ["out", "hi! how much is a night for 2?"],
+      ["in",  "Hi! 👋 It depends on the room and season. In low season: Standard COP 420,000, Superior 580,000 and Balcony Suite 850,000 per night, breakfast included.\nWhat dates are you thinking of?"],
+      ["out", "march 10 to 13, the suite"],
+      ["in",  "Great choice! 🌴 The Balcony Suite overlooks Plaza de la Aduana. 3 nights in low season: COP 2,550,000 in total.\nHow many guests?"],
+      ["out", "2 adults. is there a pool?"],
+      ["in",  "Yes 😊 A small rooftop pool, open 7:00 a.m. to 10:00 p.m.\nCould you share your full name so we can continue the booking?"]
+    ],
+    ribbon: "<strong>Demo hotel.</strong> Casa Brisa isn't real: it's the stage for trying our WhatsApp assistant. Send it a message and watch it reply.",
+    "nav.casa": "The house", "nav.rooms": "Rooms", "nav.exp": "Experiences", "nav.loc": "Location", "nav.info": "Info", "nav.cta": "Message us",
+    "hero.eyebrow": "Boutique hotel · Old Town",
+    "hero.title": "A colonial house on <em>Plaza de la Aduana</em>",
+    "hero.text": "Twelve rooms, a shaded courtyard and a rooftop pool, two minutes from the Clock Tower. Book, ask or arrange a transfer: we answer on WhatsApp, any time of day.",
+    "hero.cta": "Book on WhatsApp", "hero.cta2": "See the rooms",
+    "hero.meta": "10.4221° N · 75.5503° W<br>Cartagena de Indias<br>24-hour reception",
+    "bot.eyebrow": "Your front desk on WhatsApp",
+    "bot.title": "Ask anything. <em>We answer right away.</em>",
+    "bot.text": "Our assistant knows every room, rate and schedule in the house. It quotes your stay, explains our policies and gets your booking ready with a payment link. If you'd rather talk to a person, it hands you over to reception.",
+    "bot.cta": "Open the chat",
+    "bot.p1": "Replies in Spanish, English and other languages", "bot.p2": "Available 24 hours a day, every day",
+    "bot.p3": "Quotes and prepares your booking step by step", "bot.p4": "Hands you to a person whenever you need one",
+    "phone.input": "Message",
+    "casa.tag": "rooms in a restored colonial house",
+    "casa.eyebrow": "The house", "casa.title": "Centuries-old walls, <em>a slower rhythm</em>",
+    "casa.text": "Casa Brisa fills a restored colonial house inside the walled city. Mornings begin with breakfast in the courtyard; evenings end on the rooftop, with the sea breeze and something cold from the bar.",
+    "casa.f1t": "Rooftop pool", "casa.f1": "Small and peaceful, open 7:00 a.m. to 10:00 p.m.",
+    "casa.f2t": "Colonial courtyard", "casa.f2": "Colombian or continental breakfast, 7:00 to 10:30 a.m.",
+    "casa.f3t": "The bar", "casa.f3": "4:00 to 11:00 p.m., for sunset and beyond.",
+    "rooms.eyebrow": "Rooms", "rooms.title": "Three ways <em>to stay</em>",
+    "rooms.text": "Rates per room, per night, breakfast included, in Colombian pesos.",
+    "rooms.low": "Low season", "rooms.high": "High season", "rooms.ask": "Ask on WhatsApp",
+    "rooms.r1b": "Courtyard view", "rooms.r1t": "Standard", "rooms.r1s": "18 m² · 2 guests · 1 double bed",
+    "rooms.r1d": "Cozy and cool, with air conditioning and a private bathroom. Our only ground-floor room, and the one that welcomes pets.",
+    "rooms.r2b": "Street view", "rooms.r2t": "Superior", "rooms.r2s": "25 m² · 2–3 guests · queen or 2 singles",
+    "rooms.r2d": "More space, a writing desk and windows onto the cobbled streets of the old town. Air conditioning and a private bathroom.",
+    "rooms.r3b": "Balcony on the plaza", "rooms.r3t": "Balcony Suite", "rooms.r3s": "38 m² · 2–3 guests · king + sofa bed",
+    "rooms.r3d": "A colonial balcony over Plaza de la Aduana, a bathtub and a minibar. There are only two.",
+    "rooms.n1": "High season: Dec 15 – Jan 15, Holy Week, Jun 15 – Jul 31 and public holiday weekends.",
+    "rooms.n2": "Extra guest: COP 120,000 per night. Children under 5 stay free.",
+    "exp.eyebrow": "Experiences", "exp.title": "Cartagena, <em>at your pace</em>",
+    "exp.text": "Reception arranges every outing with local partners. Book at least 24 hours ahead, on WhatsApp or at the hotel.",
+    "exp.fe": "Full day · 8:00 a.m. – 4:00 p.m.", "exp.ft": "Rosario Islands",
+    "exp.fd": "A boat from La Bodeguita pier, five minutes' walk from the hotel. Turquoise water, beach time and a traditional lunch.",
+    "exp.fp": "COP 280,000 per person", "exp.pp": "per person", "exp.pc": "for two", "exp.pt": "each way",
+    "exp.e1t": "Walled city tour", "exp.e1": "3-hour guided walk, in Spanish or English",
+    "exp.e2t": "San Felipe Castle", "exp.e2": "Entrance, guide and transport",
+    "exp.e3t": "Chiva rumbera", "exp.e3": "Party bus with live music, 8:00 p.m. to midnight",
+    "exp.e4t": "Private rooftop dinner", "exp.e4": "3-course menu for two, book 48 hours ahead",
+    "exp.e5t": "Romantic setup", "exp.e5": "Petals, balloons and a bottle of wine in your room",
+    "exp.e6t": "Private airport transfer", "exp.e6": "Up to 3 guests with luggage, 15–20 minutes",
+    "exp.foot": "The Rosario Islands port fee is not included.",
+    "loc.eyebrow": "Location", "loc.title": "The whole old town, <em>on foot</em>",
+    "loc.text": "We sit on Plaza de la Aduana, in the heart of the walled city. The old town's streets are narrow: cars drop you at the plaza, a few steps from our door.",
+    "loc.addr": "Plaza de la Aduana, Old Town<br>Cartagena de Indias, Bolívar · Colombia",
+    "loc.map": "View on the map",
+    "loc.d1": "2 min walk", "loc.d2t": "La Bodeguita pier", "loc.d2": "5 min walk", "loc.d3": "7 min walk", "loc.d4": "10 min walk",
+    "loc.d5t": "Bocagrande beach", "loc.d5": "10–15 min by taxi", "loc.d6t": "Rafael Núñez Airport", "loc.d6": "15–20 min by car",
+    "loc.note": "No on-site parking; public car parks are about 5 minutes' walk away.",
+    "info.eyebrow": "Practical information", "info.title": "Before you <em>arrive</em>",
+    "info.ci": "3:00 p.m.", "info.cid": "Early check-in from 10:00 a.m., subject to availability.",
+    "info.co": "12:00 noon", "info.cod": "Late check-out until 6:00 p.m., subject to availability.",
+    "info.bt": "Breakfast", "info.bd": "Included, in the courtyard. Vegetarian option.",
+    "info.rt": "Reception", "info.r": "24 hours", "info.rd": "Free luggage storage before and after your stay.",
+    "info.p1t": "Booking and payment", "info.p1": "Your booking is confirmed with a 50% deposit by payment link (cards, PSE, Nequi). The balance is paid on arrival by card, cash in pesos or bank transfer.",
+    "info.p2t": "Cancellation", "info.p2": "Free up to 7 days before arrival in low season and 15 days in high season. One free date change, subject to availability.",
+    "info.p3t": "Pets and children", "info.p3": "Dogs and cats up to 10 kg in Standard rooms (COP 60,000 per night). Children welcome; free crib on request.",
+    "final.eyebrow": "Let's talk", "final.title": "Your next stay starts with <em>a message</em>",
+    "final.text": "Send us your dates and number of guests on WhatsApp. You'll have a quote in a couple of minutes.",
+    "final.cta": "Chat with Casa Brisa",
+    "foot.tag": "A boutique hotel in a colonial house in Cartagena's Old Town.",
+    "foot.c1": "Contact", "foot.lang": "Spanish and English", "foot.c2": "Address", "foot.c3": "Hours",
+    "foot.hours": "Reception 24 h<br>Bar 4:00 – 11:00 p.m.",
+    "foot.disc": "Hotel Casa Brisa is a fictional demo hotel. All details, prices and the address are made up.",
+    "foot.by": "WhatsApp assistant: a Sistematiq demo",
+    fab: "Let's talk"
+  }
+};
+
+const CHAT_UI = {
+  es: { welcome: "¡Hola! 👋 Soy Brisa, la asistente virtual de Casa Brisa. Pregúntame por habitaciones, tarifas, horarios o cómo llegar.",
+        note: "Demo en vivo: las respuestas las escribe el asistente de IA",
+        placeholder: "Escribe un mensaje", error: "Uy, no pude conectarme en este momento. Intenta de nuevo en un minuto 🙏" },
+  en: { welcome: "Hi! 👋 I'm Brisa, Casa Brisa's virtual assistant. Ask me about rooms, rates, opening hours or how to get here.",
+        note: "Live demo: replies are written by the AI assistant",
+        placeholder: "Type a message", error: "Sorry, I couldn't connect right now. Please try again in a minute 🙏" }
+};
+
+let lang = "es";
+const original = {};
+document.querySelectorAll("[data-i18n]").forEach(el => original[el.dataset.i18n] = el.innerHTML);
+
+const waLink = text => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+
+function applyLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n;
+    el.innerHTML = l === "es" ? original[k] : (T.en[k] ?? original[k]);
+  });
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === l));
+  document.querySelectorAll("[data-wa]").forEach(a => {
+    const msg = a.dataset.msgKey ? T[l][a.dataset.msgKey] : "";
+    if (USE_WEB_CHAT){ a.href = "#whatsapp"; a.removeAttribute("target"); a.dataset.chatMsg = msg; }
+    else { a.href = waLink(msg || T[l].default_msg); a.target = "_blank"; a.rel = "noopener"; }
+  });
+  const chips = document.getElementById("chips");
+  chips.innerHTML = "";
+  T[l].chips.forEach(q => {
+    const c = document.createElement(USE_WEB_CHAT ? "button" : "a");
+    c.className = "chip"; c.textContent = q;
+    if (USE_WEB_CHAT){ c.type = "button"; c.addEventListener("click", () => sendMessage(q)); }
+    else { c.href = waLink(q); c.target = "_blank"; c.rel = "noopener"; }
+    chips.appendChild(c);
+  });
+  setChatLang();
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+
+/* Live chat in the phone mockup (talks to n8n) */
+const chat = document.getElementById("chat");
+const statusEl = document.getElementById("waStatus");
+const form = document.getElementById("chatForm");
+const input = document.getElementById("chatInput");
+const sendBtn = document.getElementById("chatSend");
+let busy = false, started = false;
+
+function newId(){
+  try { if (crypto.randomUUID) return crypto.randomUUID(); } catch(e){}
+  return "s-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+}
+let sessionId;
+try { sessionId = sessionStorage.getItem("cb_session") || newId(); sessionStorage.setItem("cb_session", sessionId); }
+catch(e){ sessionId = newId(); }
+
+const clock = () => new Date().toLocaleTimeString(lang === "es" ? "es-CO" : "en-US", { hour: "numeric", minute: "2-digit" });
+function addMsg(dir, text, cls = ""){
+  const m = document.createElement("div");
+  m.className = `msg ${dir} ${cls}`.trim();
+  m.textContent = text;
+  const t = document.createElement("span"); t.className = "t"; t.textContent = clock() + (dir === "out" ? " ✓✓" : "");
+  m.appendChild(t);
+  chat.appendChild(m);
+  chat.scrollTop = chat.scrollHeight;
+  return m;
+}
+function setChatLang(){
+  input.placeholder = CHAT_UI[lang].placeholder;
+  input.setAttribute("aria-label", CHAT_UI[lang].placeholder);
+  if (!busy) statusEl.textContent = T[lang].status[0];
+}
+function startChat(){
+  if (started) return;
+  started = true;
+  const n = document.createElement("div"); n.className = "demo-note"; n.textContent = CHAT_UI[lang].note;
+  chat.appendChild(n);
+  addMsg("in", CHAT_UI[lang].welcome);
+}
+
+async function sendMessage(text){
+  text = (text || "").trim();
+  if (!text || busy) return;
+  startChat();
+  document.getElementById("whatsapp").scrollIntoView({ behavior: "smooth", block: "center" });
+  busy = true; sendBtn.disabled = true; input.value = "";
+  addMsg("out", text);
+  statusEl.textContent = T[lang].status[1];
+  const ty = document.createElement("div"); ty.className = "typing"; ty.innerHTML = "<i></i><i></i><i></i>";
+  chat.appendChild(ty); chat.scrollTop = chat.scrollHeight;
+  try {
+    const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 45000);
+    const res = await fetch(CHAT_URL, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text, sessionId, lang }), signal: ctrl.signal
+    });
+    clearTimeout(timer);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    ty.remove();
+    addMsg("in", (data && data.reply) ? data.reply : CHAT_UI[lang].error, (data && data.reply) ? "" : "err");
+  } catch(e){
+    ty.remove();
+    addMsg("in", CHAT_UI[lang].error, "err");
+    console.warn("Chat error:", e);
+  } finally {
+    busy = false; sendBtn.disabled = false; statusEl.textContent = T[lang].status[0];
+    if (window.matchMedia("(hover: hover)").matches) input.focus();
+  }
+}
+
+form.addEventListener("submit", e => { e.preventDefault(); sendMessage(input.value); });
+document.querySelectorAll("[data-wa]").forEach(a => a.addEventListener("click", e => {
+  if (!USE_WEB_CHAT) return;
+  e.preventDefault();
+  const msg = a.dataset.chatMsg;
+  if (msg) sendMessage(msg);
+  else { startChat(); document.getElementById("whatsapp").scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => input.focus(), 500); }
+}));
+input.addEventListener("focus", startChat);
+new IntersectionObserver(([e]) => { if (e.isIntersecting) startChat(); }, { threshold: .35 }).observe(document.querySelector(".phone"));
+
+/* Reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+applyLang("es");
+</script>
+</body>
+</html>
