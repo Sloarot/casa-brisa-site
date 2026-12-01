@@ -55,6 +55,28 @@
   .ribbon{background:var(--sea-deep);color:var(--sand);font-size:.8rem;letter-spacing:.06em;text-align:center;padding:.6em 1em}
   .ribbon strong{color:#fff;font-weight:500}
 
+  /* demo switcher (top + footer) */
+  .ribbon{display:flex;align-items:center;justify-content:center;gap:8px 22px;flex-wrap:wrap}
+  .demos{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;letter-spacing:.02em}
+  .demos .lbl{opacity:.75;font-size:.74rem}
+  .demos a,.demos .soon{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.28em .85em;font-size:.74rem;text-decoration:none;color:#fff;white-space:nowrap;transition:background .2s}
+  .demos a:hover{background:rgba(255,255,255,.14)}
+  .demos a[aria-current]{background:#fff;color:var(--sea-deep);border-color:#fff;font-weight:600}
+  .demos .soon{opacity:.55;cursor:default}
+  .demos .soon i{font-style:normal;font-size:.66rem}
+  .demo-cards{margin-top:40px;padding-top:30px;border-top:1px solid rgba(255,255,255,.14)}
+  .demo-cards h5{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;opacity:.85;font-weight:600;margin-bottom:14px}
+  .demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:760px){.demo-grid{grid-template-columns:1fr}}
+  .demo-card{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;text-decoration:none;color:inherit;transition:background .2s,border-color .2s}
+  a.demo-card:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
+  .demo-card .ic{font-size:1.5rem;line-height:1.1}
+  .demo-card b{display:block;color:#fff;font-weight:600}
+  .demo-card small{display:block;font-size:.8rem;opacity:.8;line-height:1.45;margin-top:2px}
+  .demo-card .tag{display:inline-block;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.16);border-radius:999px;padding:.2em .65em;margin-top:8px;color:#fff}
+  .demo-card.here{border-color:rgba(255,255,255,.5)}
+  .demo-card.soon{opacity:.6}
+
   /* nav */
   nav{position:sticky;top:0;z-index:40;background:rgba(247,242,234,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   nav .wrap{width:min(1340px,94vw);display:flex;align-items:center;justify-content:space-between;height:86px;gap:24px}
@@ -313,7 +335,7 @@
   <symbol id="wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.21 4.24-9.45 9.46-9.45 2.52 0 4.9.99 6.68 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.22-4.24 9.45-9.46 9.45m8.05-17.5A11.32 11.32 0 0 0 12.05.67C5.78.67.68 5.77.67 12.04c0 2 .52 3.96 1.52 5.69L.57 23.33l5.73-1.5a11.33 11.33 0 0 0 5.74 1.46h.01c6.27 0 11.37-5.1 11.38-11.37 0-3.04-1.18-5.9-3.33-8.05"/></symbol>
 </svg>
 
-<div class="ribbon" data-i18n="ribbon"><strong>Hotel de demostración.</strong> Casa Brisa no existe: es el escenario para probar nuestro asistente de WhatsApp. Escríbele y míralo responder.</div>
+<div class="ribbon"><span data-i18n="ribbon"><strong>Hotel de demostración.</strong> Casa Brisa no existe: es el escenario para probar nuestro asistente de WhatsApp. Escríbele y míralo responder.</span><div class="demos" role="navigation" aria-label="Otras demos"><span class="lbl" data-i18n="demos.lbl">Ver demo:</span><a href="https://casabrisa.sistematiq.com.co" aria-current="page">🏨 <span data-i18n="demos.hotel">Hotel</span></a><a href="https://clinicaalba.sistematiq.com.co">🦷 <span data-i18n="demos.clinic">Clínica dental</span></a><!-- Inmobiliaria: cuando esté en línea, cambia este <span> por <a href="https://inmobiliaria.sistematiq.com.co"> --><span class="soon" title="Próximamente">🏠 <span data-i18n="demos.estate">Inmobiliaria</span> <i data-i18n="demos.soon">· pronto</i></span></div></div>
 
 <nav>
   <div class="wrap">
@@ -549,6 +571,7 @@
         <div><h5 data-i18n="foot.c3">Horarios</h5><p data-i18n="foot.hours">Recepción 24 h<br>Bar 4:00 – 11:00 p.m.</p></div>
       </div>
     </div>
+    <div class="demo-cards"><h5 data-i18n="demos.h">Prueba las tres demos de Sistematiq</h5><div class="demo-grid"><a class="demo-card here" href="https://casabrisa.sistematiq.com.co" aria-current="page"><span class="ic">🏨</span><span><b data-i18n="demos.hotel.n">Hotel Casa Brisa</b><small data-i18n="demos.hotel.d">Responde a huéspedes: tarifas, servicios y solicitudes de reserva.</small><span class="tag" data-i18n="demos.here">Estás aquí</span></span></a><a class="demo-card" href="https://clinicaalba.sistematiq.com.co"><span class="ic">🦷</span><span><b data-i18n="demos.clinic.n">Clínica Dental Alba</b><small data-i18n="demos.clinic.d">Agenda citas en un calendario real y evita choques de horario.</small><span class="tag" data-i18n="demos.try">Probar →</span></span></a><!-- Inmobiliaria: cuando esté en línea, cambia este <div> por <a class="demo-card" href="https://inmobiliaria.sistematiq.com.co"> y la etiqueta por "Probar →" --><div class="demo-card soon"><span class="ic">🏠</span><span><b data-i18n="demos.estate.n">Inmobiliaria</b><small data-i18n="demos.estate.d">Filtra inmuebles según lo que busca el cliente y agenda visitas.</small><span class="tag" data-i18n="demos.soon2">Próximamente</span></span></div></div></div>
     <div class="foot-disclaimer">
       <span data-i18n="foot.disc">Hotel Casa Brisa es un hotel ficticio de demostración. Datos, precios y dirección son inventados.</span>
       <span data-i18n="foot.by">Asistente de WhatsApp: demo de Sistematiq</span>
@@ -601,6 +624,21 @@ const T = {
       ["out", "2 adults. is there a pool?"],
       ["in",  "Yes 😊 A small rooftop pool, open 7:00 a.m. to 10:00 p.m.\nCould you share your full name so we can continue the booking?"]
     ],
+    "demos.lbl": "See demo:",
+    "demos.hotel": "Hotel",
+    "demos.clinic": "Dental clinic",
+    "demos.estate": "Real estate",
+    "demos.soon": "· soon",
+    "demos.h": "Try all three Sistematiq demos",
+    "demos.hotel.n": "Hotel Casa Brisa",
+    "demos.clinic.n": "Clínica Dental Alba",
+    "demos.estate.n": "Real estate agency",
+    "demos.hotel.d": "Answers guests: rates, amenities and booking requests.",
+    "demos.clinic.d": "Books appointments in a real calendar, with no double bookings.",
+    "demos.estate.d": "Filters listings by what the client wants and schedules viewings.",
+    "demos.here": "You are here",
+    "demos.try": "Try it →",
+    "demos.soon2": "Coming soon",
     ribbon: "<strong>Demo hotel.</strong> Casa Brisa isn't real: it's the stage for trying our WhatsApp assistant. Send it a message and watch it reply.",
     "nav.casa": "The house", "nav.rooms": "Rooms", "nav.exp": "Experiences", "nav.loc": "Location", "nav.info": "Info", "nav.cta": "Message us",
     "hero.eyebrow": "Boutique hotel · Old Town",
